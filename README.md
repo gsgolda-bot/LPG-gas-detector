@@ -1,20 +1,19 @@
 # LPG Gas Leakage Detection & Auto Shut-off System 
 
-An Arduino-based safety system that monitors gas/smoke level and temperature and automatically closes the cylinder valve when either crosses a safe limit. Built for both household and industrial use.
+An Arduino-based safety system that monitors gas/smoke level and automatically closes the cylinder valve when it crosses a safe limit. Built for both household and industrial use.
 
 ## Features
 - Continuous gas/smoke monitoring with an MQ-2 sensor
-- Temperature monitoring
-- Automatic valve shut-off when a limit is crossed
+- Automatic valve shut-off when a threshold is crossed
 - Buzzer, red LED and on-screen alert message
 - 16x2 LCD showing live gas and temperature values (useful for industrial monitoring)
 - Latched alert: the valve reopens only after a manual reset, and only if readings are back to normal
 - Live values on the Serial Monitor
 
 ## How it works
-1. The MQ-2 sensor and the temperature sensor are read continuously (10-sample average).
+1. The MQ-2 sensor are read continuously.
 2. Values are shown on the LCD.
-3. If gas level or temperature crosses its limit for 3 readings in a row, the system enters ALERT mode.
+3. If gas level crosses its limit for 3 readings in a row, the system enters ALERT mode.
 4. In ALERT mode the Arduino closes the valve, sounds the buzzer, lights the red LED and shows the alert on the LCD.
 5. After the situation is safe, pressing the reset button reopens the valve.
 
@@ -31,7 +30,6 @@ An Arduino-based safety system that monitors gas/smoke level and temperature and
 | Part | Arduino pin |
 |---|---|
 | MQ-2 AO | A0 |
-| LM35 OUT | A1 |
 | Servo signal | D9 |
 | Buzzer | D8 |
 | Red LED / Green LED | D7 / D6 |
